@@ -8,7 +8,7 @@
 <title>نفحات رمضان | رفيقك في الشهر المبارك</title>
 <style>
 :root{--bg:#100d20;--panel:#201735;--panel2:#2b1d43;--gold:#d8b56d;--gold2:#f5dfa2;--text:#fbf7ff;--muted:#c0b5d0;--line:#49345f;--green:#9bc9ae;--brightness:1}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 50% -15%,#54346f 0%,var(--bg) 55%);color:var(--text);filter:brightness(var(--brightness));font-family:Tahoma,Arial,sans-serif;line-height:1.75}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 50% -15%,#54346f 0%,var(--bg) 55%);background-color:var(--bg);color:var(--text);font-family:Tahoma,Arial,sans-serif;line-height:1.75;}
 a{color:inherit;text-decoration:none}button,select{font:inherit}.wrap{width:min(1100px,92%);margin:auto}
 header{position:sticky;top:0;z-index:5;background:#160f28ed;backdrop-filter:blur(14px);border-bottom:1px solid #ffffff12}
 .nav{height:68px;display:flex;align-items:center;justify-content:space-between;gap:16px}.brand{font-size:20px;font-weight:800;color:var(--gold2)}.brand span{color:#fff}.links{display:flex;gap:20px;color:var(--muted);font-size:13px}.links a:hover{color:var(--gold2)}
@@ -32,6 +32,26 @@ footer{margin-top:35px;border-top:1px solid var(--line);padding:24px 0;color:var
 .dhikr strong{display:block;color:var(--gold2);font-size:16px}.dhikr small{color:var(--muted)}
 @media(max-width:720px){.links{display:none}.hero{padding-top:48px}.grid{grid-template-columns:1fr 1fr}.daily{grid-template-columns:1fr}.section-head{align-items:start;flex-direction:column}.card{padding:16px}}
 @media(max-width:430px){.grid{grid-template-columns:1fr}.unit{min-width:70px}.unit strong{font-size:22px}}
+
+/* تحسينات الواجهة والتفاعل */
+header{z-index:30}
+.drawer{z-index:60;overflow-y:auto;overscroll-behavior:contain;padding-bottom:40px}
+.drawer-backdrop{z-index:59}
+body.menu-open{overflow:hidden}
+body::before{content:'';position:fixed;inset:0;z-index:40;pointer-events:none;background:var(--veil-color,#000);opacity:var(--veil-opacity,0)}
+.brightness input{touch-action:pan-x}
+#quranReader,#prayerBox{scroll-margin-top:90px}
+.reader-tools{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:12px 0}
+.reader-tools select{flex:1;min-width:180px}
+.ayah-row{padding:13px 4px;border-bottom:1px solid #ffffff18;line-height:2.2;font-size:19px}
+.ayah-row:last-child{border:0}
+.ayah-number{display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--gold);color:var(--gold2);border-radius:50%;width:28px;height:28px;font-size:12px;margin-inline:7px}
+.status-note{color:var(--muted);font-size:12px;margin-top:10px}
+.prayer-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:12px}
+.prayer-time{background:#ffffff0a;border:1px solid var(--line);border-radius:12px;padding:10px;text-align:center}
+.prayer-time strong{display:block;color:var(--gold2)}
+@media(max-width:520px){.nav{gap:7px}.brand{font-size:16px}.brightness{gap:5px}.brightness input{width:72px}.menu-btn{padding:7px 9px;font-size:12px}.prayer-grid{grid-template-columns:repeat(2,1fr)}.hero h1{font-size:35px}}
+
 </style>
 </head>
 <body>
@@ -39,7 +59,7 @@ footer{margin-top:35px;border-top:1px solid var(--line);padding:24px 0;color:var
 <div class="drawer-backdrop" id="backdrop"></div><aside class="drawer" id="drawer" aria-label="القائمة الجانبية">
 <button class="menu-btn" id="closeMenu">إغلاق ✕</button><h2>نفحات رمضان</h2>
 <a href="#tools">الخدمات الرمضانية</a><a href="#weekly">آية الأسبوع</a><a href="#adhkar">الأذكار اليومية</a><a href="#tasbeeh">المسبحة الإلكترونية</a><a href="#plan">خطتي الرمضانية</a>
-<div class="hint">ستضاف روابط التبرع والصدقة بعد تحديد جهة خيرية موثوقة أو وسيلة تبرع آمنة قابلة للتحقق.</div></aside>
+<a href="#charityInfo">التبرع والصدقة</a><div class="hint" id="charityInfo">روابط التبرع ستُضاف عند توفير رابط رسمي موثّق لجهة خيرية. لا تستخدم روابط محافظ شخصية للتبرعات العامة.</div></aside>
 <main>
 <div class="wrap">
 <section class="hero">
@@ -52,15 +72,40 @@ footer{margin-top:35px;border-top:1px solid var(--line);padding:24px 0;color:var
 </section>
 <section id="tools"><div class="section-head"><h2>رفيقك الرمضاني</h2><p>كل ما تحتاجه في مكان واحد</p></div>
 <div class="grid">
-<article class="card"><div class="ico">📖</div><h3>القرآن الكريم</h3><p>ابدأ وردك اليومي واجعل للقرآن نصيبًا ثابتًا.</p><a href="https://quran.com/ar" target="_blank" rel="noopener">افتح المصحف ←</a></article>
-<article class="card"><div class="ico">🤲</div><h3>الأذكار والأدعية</h3><p>أذكار الصباح والمساء وأدعية مأثورة.</p><a href="https://hisnmuslim.com/" target="_blank" rel="noopener">اقرأ الأذكار ←</a></article>
-<article class="card"><div class="ico">🕌</div><h3>مواقيت الصلاة</h3><p>تحقق من مواقيت الصلاة حسب مدينتك.</p><a href="https://www.islamicfinder.org/world/" target="_blank" rel="noopener">اعرف المواقيت ←</a></article>
+<article class="card"><div class="ico">📖</div><h3>القرآن الكريم</h3><p>ابدأ وردك اليومي واجعل للقرآن نصيبًا ثابتًا.</p><a href="#quranReader">افتح المصحف داخل الموقع ←</a></article>
+<article class="card"><div class="ico">🤲</div><h3>الأذكار والأدعية</h3><p>أذكار الصباح والمساء وأدعية مأثورة.</p><a href="#adhkar">اقرأ الأذكار داخل الموقع ←</a></article>
+<article class="card"><div class="ico">🕌</div><h3>مواقيت الصلاة</h3><p>تحقق من مواقيت الصلاة حسب مدينتك.</p><a href="#prayerBox">اعرض مواقيت الصلاة هنا ←</a></article>
 </div></section>
+
+<section id="quranReader">
+  <div class="section-head"><h2>المصحف داخل نفحات رمضان</h2><p>اختر السورة واقرأ آياتها دون مغادرة الموقع</p></div>
+  <div class="panel">
+    <div class="reader-tools">
+      <select id="surahSelect" aria-label="اختر السورة"><option value="1">الفاتحة</option></select>
+      <button class="btn secondary" id="loadSurah">عرض السورة</button>
+    </div>
+    <div id="quranStatus" class="status-note">يتم تحميل فهرس السور عند فتح الصفحة. يلزم اتصال بالإنترنت لجلب نص المصحف.</div>
+    <div id="quranText" aria-live="polite"></div>
+  </div>
+</section>
+<section id="prayerBox">
+  <div class="section-head"><h2>مواقيت الصلاة</h2><p>تُعرض داخل الموقع حسب المدينة</p></div>
+  <div class="panel">
+    <div class="reader-tools">
+      <input id="cityInput" value="Zliten" aria-label="المدينة" style="background:#0a1727;color:var(--text);border:1px solid var(--line);border-radius:10px;padding:9px;min-width:130px;flex:1">
+      <select id="countryInput" aria-label="الدولة"><option value="Libya">ليبيا</option><option value="Saudi Arabia">السعودية</option><option value="Egypt">مصر</option></select>
+      <button class="btn secondary" id="loadPrayer">تحديث المواقيت</button>
+    </div>
+    <div id="prayerStatus" class="status-note">اضغط تحديث المواقيت لعرضها داخل الصفحة. تتطلب اتصالًا بالإنترنت.</div>
+    <div id="prayerTimes" class="prayer-grid"></div>
+  </div>
+</section>
+
 <section id="weekly"><div class="section-head"><h2>آية الأسبوع</h2><p>تتغير تلقائيًا مع بداية كل أسبوع</p></div><div class="week-ayah"><div class="eyebrow">تدبّر وتذكّر</div><div class="quote" id="weeklyAyah">﴿ فَإِنَّ مَعَ الْعُسْرِ يُسْرًا ﴾</div><div class="source" id="weeklySource">سورة الشرح — الآية 5</div></div></section>
 <section id="adhkar"><div class="section-head"><h2>الأذكار اليومية</h2><p>أذكار مختارة داخل الموقع</p></div><div class="adhkar-list">
 <div class="dhikr"><strong>ذكر الصباح والمساء</strong>أصبحنا وأصبح الملك لله، والحمد لله، لا إله إلا الله وحده لا شريك له.<small>من أذكار الصباح</small></div>
 <div class="dhikr"><strong>التسبيح</strong>سبحان الله وبحمده.</div><div class="dhikr"><strong>الاستغفار</strong>أستغفر الله وأتوب إليه.</div>
-<div class="dhikr"><strong>الصلاة على النبي ﷺ</strong>اللهم صل وسلم على نبينا محمد.</div></div></section>
+<div class="dhikr"><strong>الصلاة على النبي ﷺ</strong>اللهم صل وسلم على نبينا محمد.</div><div class="dhikr"><strong>سيد الاستغفار</strong>اللهم أنت ربي لا إله إلا أنت، خلقتني وأنا عبدك، وأنا على عهدك ووعدك ما استطعت.</div><div class="dhikr"><strong>دعاء الكرب</strong>لا إله إلا الله العظيم الحليم، لا إله إلا الله رب العرش العظيم.</div><div class="dhikr"><strong>التوكل</strong>حسبي الله لا إله إلا هو عليه توكلت وهو رب العرش العظيم.</div></div></section>
 <section id="daily"><div class="section-head"><h2>وقفة اليوم</h2><p>تذكير لطيف يرافق يومك</p></div><div class="daily">
 <div class="panel"><div class="eyebrow">دعاء</div><div class="quote" id="dua">اللهم أعنّي على ذكرك وشكرك وحسن عبادتك.</div><div class="source">دعاء مأثور</div><button class="btn secondary" id="nextDua">دعاء آخر</button></div>
 <div class="panel"><div class="eyebrow">تذكير اليوم</div><h3 style="margin:8px 0">القليل الدائم خير من الكثير المنقطع</h3><p style="color:var(--muted);font-size:14px">اختر عملًا صالحًا تستطيع المحافظة عليه، واجعل نيتك خالصة لله.</p></div>
@@ -74,25 +119,124 @@ footer{margin-top:35px;border-top:1px solid var(--line);padding:24px 0;color:var
 <label class="check"><input type="checkbox"> صلة رحم أو إحسان للآخرين</label>
 </div><div class="progress"><span id="bar"></span></div><div id="progressText" style="color:var(--muted);font-size:12px">أنجزت 0 من 5</div></div></section>
 </div></main>
-<footer><div class="wrap">نفحات رمضان © <span id="year"></span> — تقبّل الله طاعتكم</div></footer>
+<section id="charityInfo" class="wrap"><div class="panel"><h2 style="margin-top:0">التبرع والصدقة</h2><p style="color:var(--muted)">يمكن إضافة رابط تبرع رسمي لجهة خيرية موثوقة هنا بعد التحقق من الرابط والجهة المستفيدة.</p><span class="status-note">لم تتم إضافة رابط محفظة شخصية أو استقبال مدفوعات.</span></div></section><footer><div class="wrap">نفحات رمضان © <span id="year"></span> — تقبّل الله طاعتكم</div></footer>
+
 <script>
 const target=new Date('2027-02-08T00:00:00+02:00').getTime();
 const weeklyAyat=[['﴿ فَإِنَّ مَعَ الْعُسْرِ يُسْرًا ﴾','سورة الشرح — الآية 5'],['﴿ وَهُوَ مَعَكُمْ أَيْنَ مَا كُنْتُمْ ﴾','سورة الحديد — الآية 4'],['﴿ إِنَّ اللَّهَ مَعَ الصَّابِرِينَ ﴾','سورة البقرة — الآية 153'],['﴿ وَاذْكُرُونِي أَذْكُرْكُمْ ﴾','سورة البقرة — الآية 152'],['﴿ وَمَا تَوْفِيقِي إِلَّا بِاللَّهِ ﴾','سورة هود — الآية 88']];
 const weekNo=Math.floor((Date.now()-new Date(new Date().getFullYear(),0,1).getTime())/(7*86400000));
 const ayah=weeklyAyat[((weekNo%weeklyAyat.length)+weeklyAyat.length)%weeklyAyat.length];
-document.getElementById('weeklyAyah').textContent=ayah[0];document.getElementById('weeklySource').textContent=ayah[1];
+document.getElementById('weeklyAyah').textContent=ayah[0];
+document.getElementById('weeklySource').textContent=ayah[1];
+
 const drawer=document.getElementById('drawer'),backdrop=document.getElementById('backdrop');
-function closeDrawer(){drawer.classList.remove('open');backdrop.classList.remove('open')}
-document.getElementById('openMenu').onclick=()=>{drawer.classList.add('open');backdrop.classList.add('open')};
-document.getElementById('closeMenu').onclick=closeDrawer;backdrop.onclick=closeDrawer;
+function openDrawer(){drawer.classList.add('open');backdrop.classList.add('open');document.body.classList.add('menu-open')}
+function closeDrawer(){drawer.classList.remove('open');backdrop.classList.remove('open');document.body.classList.remove('menu-open')}
+document.getElementById('openMenu').addEventListener('click',openDrawer);
+document.getElementById('closeMenu').addEventListener('click',closeDrawer);
+backdrop.addEventListener('click',closeDrawer);
 drawer.querySelectorAll('a').forEach(a=>a.addEventListener('click',closeDrawer));
-const bright=document.getElementById('brightness');bright.value=localStorage.getItem('siteBrightness')||100;
-document.documentElement.style.setProperty('--brightness',Number(bright.value)/100);
-bright.addEventListener('input',()=>{document.documentElement.style.setProperty('--brightness',Number(bright.value)/100);localStorage.setItem('siteBrightness',bright.value)});
-function tick(){let d=Math.max(0,target-Date.now());let vals=[Math.floor(d/86400000),Math.floor(d/3600000)%24,Math.floor(d/60000)%60,Math.floor(d/1000)%60];['days','hours','mins','secs'].forEach((id,i)=>document.getElementById(id).textContent=String(vals[i]).padStart(2,'0'))}
-tick();setInterval(tick,1000);document.getElementById('year').textContent=new Date().getFullYear();
-let count=0;document.getElementById('add').onclick=()=>{count++;document.getElementById('count').textContent=count};document.getElementById('reset').onclick=()=>{count=0;document.getElementById('count').textContent=count};
-const duas=['اللهم أعنّي على ذكرك وشكرك وحسن عبادتك.','ربنا آتنا في الدنيا حسنة وفي الآخرة حسنة وقنا عذاب النار.','اللهم إنك عفو تحب العفو فاعف عني.','رب اغفر لي ولوالدي وللمؤمنين يوم يقوم الحساب.'];let di=0;document.getElementById('nextDua').onclick=()=>{di=(di+1)%duas.length;document.getElementById('dua').textContent=duas[di]};
-const checks=[...document.querySelectorAll('#tasks input')];function update(){let n=checks.filter(x=>x.checked).length;document.getElementById('bar').style.width=(n/checks.length*100)+'%';document.getElementById('progressText').textContent=`أنجزت ${n} من ${checks.length}`;localStorage.setItem('ramadanTasks',JSON.stringify(checks.map(x=>x.checked)))}try{let saved=JSON.parse(localStorage.getItem('ramadanTasks')||'[]');checks.forEach((x,i)=>x.checked=!!saved[i])}catch(e){}checks.forEach(x=>x.addEventListener('change',update));update();
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeDrawer()});
+
+const bright=document.getElementById('brightness');
+bright.value=localStorage.getItem('siteBrightness')||100;
+function applyBrightness(v){
+  const b=Math.max(65,Math.min(120,Number(v)))/100;
+  document.body.style.setProperty('--veil-color',b<1?'#000':'#fff');
+  document.body.style.setProperty('--veil-opacity',String(b<1?(1-b)*1.35:(b-1)*0.45));
+}
+applyBrightness(bright.value);
+bright.addEventListener('input',()=>{
+  applyBrightness(bright.value);
+  localStorage.setItem('siteBrightness',bright.value);
+});
+
+function tick(){
+  let d=Math.max(0,target-Date.now());
+  let vals=[Math.floor(d/86400000),Math.floor(d/3600000)%24,Math.floor(d/60000)%60,Math.floor(d/1000)%60];
+  ['days','hours','mins','secs'].forEach((id,i)=>document.getElementById(id).textContent=String(vals[i]).padStart(2,'0'));
+}
+tick();setInterval(tick,1000);
+document.getElementById('year').textContent=new Date().getFullYear();
+
+let count=0;
+document.getElementById('add').onclick=()=>{count++;document.getElementById('count').textContent=count};
+document.getElementById('reset').onclick=()=>{count=0;document.getElementById('count').textContent=count};
+const duas=['اللهم أعنّي على ذكرك وشكرك وحسن عبادتك.','ربنا آتنا في الدنيا حسنة وفي الآخرة حسنة وقنا عذاب النار.','اللهم إنك عفو تحب العفو فاعف عني.','رب اغفر لي ولوالدي وللمؤمنين يوم يقوم الحساب.'];
+let di=0;
+document.getElementById('nextDua').onclick=()=>{di=(di+1)%duas.length;document.getElementById('dua').textContent=duas[di]};
+
+const checks=[...document.querySelectorAll('#tasks input')];
+function update(){
+  let n=checks.filter(x=>x.checked).length;
+  document.getElementById('bar').style.width=(n/checks.length*100)+'%';
+  document.getElementById('progressText').textContent=`أنجزت ${n} من ${checks.length}`;
+  localStorage.setItem('ramadanTasks',JSON.stringify(checks.map(x=>x.checked)));
+}
+try{let saved=JSON.parse(localStorage.getItem('ramadanTasks')||'[]');checks.forEach((x,i)=>x.checked=!!saved[i])}catch(e){}
+checks.forEach(x=>x.addEventListener('change',update));update();
+
+/* القرآن: يعرض السورة داخل الصفحة عبر واجهة بيانات، ولا يفتح موقعًا خارجيًا */
+const surahSelect=document.getElementById('surahSelect');
+const quranStatus=document.getElementById('quranStatus');
+const quranText=document.getElementById('quranText');
+async function loadSurahList(){
+  try{
+    const res=await fetch('https://api.alquran.cloud/v1/surah');
+    if(!res.ok)throw new Error('تعذر الاتصال');
+    const data=await res.json();
+    surahSelect.innerHTML='';
+    data.data.forEach(s=>{
+      const op=document.createElement('option');
+      op.value=s.number;op.textContent=s.number+' - '+s.name;
+      surahSelect.appendChild(op);
+    });
+    quranStatus.textContent='اختر سورة ثم اضغط «عرض السورة». النص يُعرض هنا داخل الموقع.';
+    loadSurah();
+  }catch(e){quranStatus.textContent='تعذر تحميل فهرس السور. تحقق من اتصال الإنترنت ثم أعد تحميل الصفحة.'}
+}
+async function loadSurah(){
+  const n=surahSelect.value;
+  quranStatus.textContent='جارٍ تحميل السورة…';quranText.innerHTML='';
+  try{
+    const res=await fetch('https://api.alquran.cloud/v1/surah/'+encodeURIComponent(n)+'/quran-uthmani');
+    if(!res.ok)throw new Error('تعذر التحميل');
+    const data=await res.json();
+    const frag=document.createDocumentFragment();
+    data.data.ayahs.forEach(a=>{
+      const div=document.createElement('div');div.className='ayah-row';
+      div.textContent=a.text+' ';
+      const num=document.createElement('span');num.className='ayah-number';num.textContent=a.numberInSurah;
+      div.appendChild(num);frag.appendChild(div);
+    });
+    quranText.appendChild(frag);
+    quranStatus.textContent=data.data.name+' — '+data.data.englishName+' — '+data.data.numberOfAyahs+' آية';
+  }catch(e){quranStatus.textContent='لم نتمكن من جلب السورة. تأكد من الإنترنت وحاول مرة أخرى.'}
+}
+document.getElementById('loadSurah').addEventListener('click',loadSurah);
+loadSurahList();
+
+/* مواقيت الصلاة: تُعرض داخل الصفحة دون تحويل الزائر */
+document.getElementById('loadPrayer').addEventListener('click',async()=>{
+  const city=document.getElementById('cityInput').value.trim();
+  const country=document.getElementById('countryInput').value;
+  const status=document.getElementById('prayerStatus');
+  const box=document.getElementById('prayerTimes');
+  if(!city){status.textContent='اكتب اسم المدينة أولًا.';return}
+  status.textContent='جارٍ جلب المواقيت…';box.innerHTML='';
+  try{
+    const url='https://api.aladhan.com/v1/timingsByCity?city='+encodeURIComponent(city)+'&country='+encodeURIComponent(country)+'&method=3';
+    const res=await fetch(url);if(!res.ok)throw new Error('تعذر التحميل');
+    const data=await res.json();const t=data.data.timings;
+    [['الفجر',t.Fajr],['الشروق',t.Sunrise],['الظهر',t.Dhuhr],['العصر',t.Asr],['المغرب',t.Maghrib],['العشاء',t.Isha]].forEach(([name,time])=>{
+      const el=document.createElement('div');el.className='prayer-time';
+      const strong=document.createElement('strong');strong.textContent=name;
+      const span=document.createElement('span');span.textContent=time;
+      el.append(strong,span);box.appendChild(el);
+    });
+    status.textContent='مواقيت اليوم في '+city+' — يُرجى التحقق محليًا من فروق طريقة الحساب.';
+  }catch(e){status.textContent='تعذر جلب المواقيت الآن. تحقق من اسم المدينة والإنترنت.'}
+});
 </script>
+
 </body></html>
